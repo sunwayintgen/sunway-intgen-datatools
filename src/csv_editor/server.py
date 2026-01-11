@@ -16,7 +16,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 # Initialize FastMCP server
-mcp = FastMCP("CSV Editor")
+mcp = FastMCP("Sunway IntGen DataTools")
 
 # Import our models
 from .models import get_session_manager, OperationResult
@@ -56,14 +56,14 @@ async def health_check(ctx: Context) -> Dict[str, Any]:
 
 @mcp.tool
 async def get_server_info(ctx: Context) -> Dict[str, Any]:
-    """Get information about the CSV Editor capabilities."""
+    """Get information about the Sunway IntGen DataTools capabilities."""
     if ctx:
         await ctx.info("Server information requested")
-    
+
     return {
-        "name": "CSV Editor",
+        "name": "Sunway IntGen DataTools",
         "version": "1.0.0",
-        "description": "A comprehensive MCP server for CSV file operations and data analysis",
+        "description": "Sunway IntGen IIE 2.0 Data Cleaning Tools - comprehensive MCP server for data cleaning and validation",
         "capabilities": {
             "data_io": [
                 "load_csv", "load_csv_from_url", "load_csv_from_content",
@@ -81,11 +81,15 @@ async def get_server_info(ctx: Context) -> Dict[str, Any]:
             "data_validation": [
                 "validate_schema", "check_data_quality", "find_anomalies"
             ],
+            "data_cleaning": [
+                "clean_text", "normalize_datetime", "validate_contact",
+                "parse_address", "generate_report"
+            ],
             "session_management": [
                 "multi_session_support", "session_isolation", "auto_cleanup"
             ]
         },
-        "supported_formats": ["csv", "tsv", "json", "excel", "parquet", "html", "markdown"],
+        "supported_formats": ["csv", "tsv", "json", "excel", "parquet", "html", "markdown", "pdf"],
         "max_file_size_mb": int(os.getenv("CSV_MAX_FILE_SIZE", "1024")),
         "session_timeout_minutes": int(os.getenv("CSV_SESSION_TIMEOUT", "60"))
     }
@@ -551,6 +555,118 @@ async def export_history(
 
 
 # ============================================================================
+# SUNWAY INTGEN DATATOOLS - DATA CLEANING TOOLS
+# ============================================================================
+
+from .tools.text_cleaning import clean_text as _clean_text
+from .tools.datetime_normalizer import normalize_datetime as _normalize_datetime
+from .tools.contact_validator import validate_contact as _validate_contact
+from .tools.address_parser import parse_address as _parse_address
+from .tools.report_generator import generate_report as _generate_report
+
+
+@mcp.tool
+async def clean_text(
+    session_id: str,
+    columns: List[str],
+    operations: List[str],
+    abbreviations: Optional[Dict[str, str]] = None,
+    custom_patterns: Optional[List[Dict[str, str]]] = None,
+    ctx: Context = None
+) -> Dict[str, Any]:
+    """
+    Clean and normalize text in specified columns.
+
+    Operations available:
+    - lowercase, uppercase, titlecase: Case conversion
+    - strip: Remove leading/trailing whitespace
+    - normalize_whitespace: Collapse multiple spaces
+    - strip_html: Remove HTML tags and decode entities
+    - normalize_unicode: NFC normalization, remove zero-width chars
+    - expand_abbreviations: St. → Street, Rd. → Road, etc.
+    - remove_special_chars: Keep only alphanumeric and spaces
+    - regex_replace: Custom pattern replacement (requires custom_patterns)
+    """
+    return await _clean_text(session_id, columns, operations, abbreviations, custom_patterns, ctx)
+
+
+@mcp.tool
+async def normalize_datetime(
+    session_id: str,
+    columns: List[str],
+    input_formats: Optional[List[str]] = None,
+    output_format: str = "iso8601",
+    timezone: Optional[str] = None,
+    ctx: Context = None
+) -> Dict[str, Any]:
+    """
+    Parse and normalize date/time values to a consistent format.
+
+    Supports auto-detection of common formats (DD/MM/YYYY, MM-DD-YYYY, etc.)
+    or explicit input_formats. Output to ISO 8601 or custom format.
+    """
+    return await _normalize_datetime(session_id, columns, input_formats, output_format, timezone, ctx)
+
+
+@mcp.tool
+async def validate_contact(
+    session_id: str,
+    phone_columns: Optional[List[str]] = None,
+    email_columns: Optional[List[str]] = None,
+    phone_default_region: str = "SG",
+    email_fix_typos: bool = True,
+    email_check_mx: bool = False,
+    ctx: Context = None
+) -> Dict[str, Any]:
+    """
+    Validate and normalize phone numbers and email addresses.
+
+    Phone: Uses Google libphonenumber for global validation.
+    Email: RFC 5322 validation with optional typo correction.
+    """
+    return await _validate_contact(
+        session_id, phone_columns, email_columns,
+        phone_default_region, email_fix_typos, email_check_mx, ctx
+    )
+
+
+@mcp.tool
+async def parse_address(
+    session_id: str,
+    columns: List[str],
+    output_columns: Optional[Dict[str, str]] = None,
+    country_hint: Optional[str] = None,
+    expand_abbreviations: bool = True,
+    ctx: Context = None
+) -> Dict[str, Any]:
+    """
+    Parse unstructured addresses into structured components.
+
+    Extracts: street_number, street_name, unit, city, state, postal_code, country.
+    Supports US, UK, Singapore, Malaysia address formats.
+    """
+    return await _parse_address(session_id, columns, output_columns, country_hint, expand_abbreviations, ctx)
+
+
+@mcp.tool
+async def generate_report(
+    session_id: str,
+    format: str = "pdf",
+    output_path: Optional[str] = None,
+    include_samples: bool = True,
+    max_samples: int = 10,
+    ctx: Context = None
+) -> Dict[str, Any]:
+    """
+    Generate a data cleaning report with quality metrics.
+
+    Formats: 'pdf' (professional), 'html' (interactive), 'json' (machine-readable).
+    Includes: quality score, before/after comparison, operation history.
+    """
+    return await _generate_report(session_id, format, output_path, include_samples, max_samples, ctx)
+
+
+# ============================================================================
 # RESOURCES
 # ============================================================================
 
@@ -636,7 +752,7 @@ def main():
     """Main entry point for the server."""
     import argparse
     
-    parser = argparse.ArgumentParser(description="CSV Editor")
+    parser = argparse.ArgumentParser(description="Sunway IntGen DataTools")
     parser.add_argument(
         "--transport",
         choices=["stdio", "http", "sse"],
@@ -666,7 +782,7 @@ def main():
     # Set logging level
     logging.getLogger().setLevel(getattr(logging, args.log_level))
     
-    logger.info(f"Starting CSV Editor with {args.transport} transport")
+    logger.info(f"Starting Sunway IntGen DataTools with {args.transport} transport")
     
     # Run the server
     if args.transport == "stdio":

@@ -3,17 +3,18 @@ requires = ["hatchling>=1.26.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "csv-editor"
-version = "1.0.1"
-description = "MCP server for comprehensive CSV file operations with pandas-based tools"
+name = "sunway-intgen-datatools"
+version = "1.0.0"
+description = "Sunway IntGen IIE 2.0 Data Cleaning Tools - MCP server for comprehensive data cleaning and validation"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [
     {name = "Santosh Ray", email = "rayskumar02@gmail.com"},
+    {name = "Sunway IntGen", email = "intgen@sunway.com.my"},
 ]
 maintainers = [
-    {name = "Santosh Ray", email = "rayskumar02@gmail.com"},
+    {name = "Sunway IntGen", email = "intgen@sunway.com.my"},
 ]
 keywords = [
     "csv",
@@ -21,12 +22,16 @@ keywords = [
     "model-context-protocol",
     "data-analysis",
     "data-manipulation",
+    "data-cleaning",
     "pandas",
     "fastmcp",
     "data-validation",
     "data-quality",
     "data-profiling",
     "outlier-detection",
+    "sunway",
+    "intgen",
+    "iie",
 ]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -63,6 +68,12 @@ dependencies = [
     "pyarrow>=17.0.0",
     "tabulate>=0.9.0",
     "pytz>=2024.2",
+    # Sunway IntGen DataTools additions
+    "phonenumbers>=8.13.0",      # Phone validation (libphonenumber)
+    "email-validator>=2.0.0",    # Email validation
+    "usaddress>=0.5.10",         # Address parsing
+    "reportlab>=4.0.0",          # PDF generation
+    "jinja2>=3.1.0",             # HTML templating
 ]
 
 [project.optional-dependencies]
@@ -108,16 +119,18 @@ all = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/santoshray02/csv-editor"
-Documentation = "https://github.com/santoshray02/csv-editor#readme"
-Repository = "https://github.com/santoshray02/csv-editor"
-Issues = "https://github.com/santoshray02/csv-editor/issues"
-Changelog = "https://github.com/santoshray02/csv-editor/blob/main/CHANGELOG.md"
-"Release Notes" = "https://github.com/santoshray02/csv-editor/releases"
+Homepage = "https://github.com/sunwayintgen/sunway-intgen-datatools"
+Documentation = "https://github.com/sunwayintgen/sunway-intgen-datatools#readme"
+Repository = "https://github.com/sunwayintgen/sunway-intgen-datatools"
+Issues = "https://github.com/sunwayintgen/sunway-intgen-datatools/issues"
+Changelog = "https://github.com/sunwayintgen/sunway-intgen-datatools/blob/main/CHANGELOG.md"
+"Release Notes" = "https://github.com/sunwayintgen/sunway-intgen-datatools/releases"
+"Original CSV Editor" = "https://github.com/santoshray02/csv-editor"
 
 [project.scripts]
-csv-editor = "csv_editor.server:main"
-csv = "csv_editor.server:main"  # Shorter alias
+sunway-intgen-datatools = "csv_editor.server:main"
+datatools = "csv_editor.server:main"  # Shorter alias
+csv-editor = "csv_editor.server:main"  # Backwards compatibility
 
 # Note: We use uv for environment and dependency management
 # Hatchling is used only as the build backend for packaging
@@ -250,6 +263,13 @@ module = [
     "numexpr",
     "bottleneck",
     "fastparquet",
+    # Sunway IntGen DataTools additions
+    "phonenumbers",
+    "email_validator",
+    "usaddress",
+    "reportlab",
+    "reportlab.*",
+    "jinja2",
 ]
 ignore_missing_imports = true
 
