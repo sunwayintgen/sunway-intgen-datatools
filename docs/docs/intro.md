@@ -4,13 +4,13 @@ title: Introduction
 slug: /intro
 ---
 
-# Welcome to CSV Editor
+# Welcome to Sunway IntGen DataTools
 
-**Transform how AI assistants work with CSV data.** CSV Editor is a high-performance MCP (Model Context Protocol) server that gives Claude, ChatGPT, and other AI assistants powerful data manipulation capabilities through simple commands.
+**Transform how AI assistants work with CSV data.** Sunway IntGen DataTools is a high-performance MCP (Model Context Protocol) server that gives Claude, ChatGPT, and other AI assistants powerful data manipulation capabilities through simple commands.
 
-## What is CSV Editor?
+## What is Sunway IntGen DataTools?
 
-CSV Editor is a comprehensive data processing tool that bridges the gap between AI assistants and complex data operations. It provides 40+ specialized tools for CSV operations, turning AI assistants into powerful data analysts.
+Sunway IntGen DataTools is a comprehensive data processing tool that bridges the gap between AI assistants and complex data operations. It provides 40+ specialized tools for CSV operations, turning AI assistants into powerful data analysts.
 
 ## Key Features
 
@@ -42,9 +42,9 @@ CSV Editor is a comprehensive data processing tool that bridges the gap between 
 - Anomaly detection
 - Pattern matching
 
-## Why Choose CSV Editor?
+## Why Choose Sunway IntGen DataTools?
 
-| Feature | CSV Editor | Traditional Tools |
+| Feature | Sunway IntGen DataTools | Traditional Tools |
 |---------|-----------|------------------|
 | **AI Integration** | Native MCP protocol | Manual operations |
 | **Auto-Save** | Automatic with strategies | Manual save required |
@@ -54,7 +54,7 @@ CSV Editor is a comprehensive data processing tool that bridges the gap between 
 
 ## Quick Example
 
-Here's what your AI assistant can do with CSV Editor:
+Here's what your AI assistant can do with Sunway IntGen DataTools:
 
 ```python
 # Natural language commands become data operations
@@ -67,20 +67,20 @@ Here's what your AI assistant can do with CSV Editor:
 
 ## Getting Started
 
-Ready to supercharge your AI's data capabilities? Continue to the [Installation Guide](./installation) to set up CSV Editor in just 2 minutes!
+Ready to supercharge your AI's data capabilities? Continue to the [Installation Guide](./installation) to set up Sunway IntGen DataTools in just 2 minutes!
 
 ## Learn More
 
-- [Installation Guide](./installation) - Set up CSV Editor
+- [Installation Guide](./installation) - Set up Sunway IntGen DataTools
 - [Quick Start Tutorial](./tutorials/quickstart) - Your first data processing
 - [API Reference](./api/overview) - Complete tool documentation
 - [Examples](./examples) - Real-world use cases
 
 ## Community & Support
 
-- [GitHub Repository](https://github.com/santoshray02/csv-editor)
-- [GitHub Discussions](https://github.com/santoshray02/csv-editor/discussions)
-- [Report Issues](https://github.com/santoshray02/csv-editor/issues)
+- [GitHub Repository](https://github.com/sunwayintgen/sunway-intgen-datatools)
+- [GitHub Discussions](https://github.com/sunwayintgen/sunway-intgen-datatools/discussions)
+- [Report Issues](https://github.com/sunwayintgen/sunway-intgen-datatools/issues)
 
 ---
 

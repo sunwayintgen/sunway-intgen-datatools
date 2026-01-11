@@ -1,8 +1,8 @@
-# MCP Configuration Guide for CSV Editor
+# MCP Configuration Guide for Sunway IntGen DataTools
 
-> **📦 Installation Note**: Install via `pip install git+https://github.com/santoshray02/csv-editor.git` (not available on PyPI due to naming conflicts). See [ALTERNATIVE_PUBLISHING.md](ALTERNATIVE_PUBLISHING.md) for details.
+> **📦 Installation Note**: Install via `pip install git+https://github.com/sunwayintgen/sunway-intgen-datatools.git`
 
-This guide provides configuration examples for integrating the CSV Editor MCP server with various AI assistant platforms.
+This guide provides configuration examples for integrating the Sunway IntGen DataTools MCP server with various AI assistant platforms.
 
 ## Table of Contents
 - [Claude Desktop](#claude-desktop)
@@ -22,12 +22,12 @@ Location: `~/Library/Application Support/Claude/claude_desktop_config.json`
 ```json
 {
   "mcpServers": {
-    "csv-editor": {
+    "sunway-intgen-datatools": {
       "command": "uv",
       "args": [
         "tool",
         "run",
-        "csv-editor"
+        "sunway-intgen-datatools"
       ],
       "env": {
         "CSV_MAX_FILE_SIZE": "1024",
@@ -45,12 +45,12 @@ Location: `%APPDATA%\Claude\claude_desktop_config.json`
 ```json
 {
   "mcpServers": {
-    "csv-editor": {
+    "sunway-intgen-datatools": {
       "command": "uv",
       "args": [
         "tool",
         "run",
-        "csv-editor"
+        "sunway-intgen-datatools"
       ],
       "env": {
         "CSV_MAX_FILE_SIZE": "1024",
@@ -68,12 +68,12 @@ Location: `~/.config/Claude/claude_desktop_config.json`
 ```json
 {
   "mcpServers": {
-    "csv-editor": {
+    "sunway-intgen-datatools": {
       "command": "uv",
       "args": [
         "tool",
         "run",
-        "csv-editor"
+        "sunway-intgen-datatools"
       ],
       "env": {
         "CSV_MAX_FILE_SIZE": "1024",
@@ -91,14 +91,14 @@ If you prefer using Python directly instead of uv:
 ```json
 {
   "mcpServers": {
-    "csv-editor": {
+    "sunway-intgen-datatools": {
       "command": "python",
       "args": [
         "-m",
         "csv_editor.server"
       ],
       "env": {
-        "PYTHONPATH": "/path/to/csv-editor/src",
+        "PYTHONPATH": "/path/to/sunway-intgen-datatools/src",
         "CSV_MAX_FILE_SIZE": "1024",
         "CSV_SESSION_TIMEOUT": "60"
       }
@@ -123,14 +123,14 @@ Location: `~/.continue/config.json`
     }
   ],
   "mcpServers": {
-    "csv-editor": {
+    "sunway-intgen-datatools": {
       "command": "uv",
       "args": [
         "tool",
         "run",
-        "csv-editor"
+        "sunway-intgen-datatools"
       ],
-      "cwd": "/path/to/csv-editor",
+      "cwd": "/path/to/sunway-intgen-datatools",
       "env": {
         "CSV_MAX_FILE_SIZE": "1024",
         "CSV_SESSION_TIMEOUT": "60",
@@ -161,14 +161,14 @@ Location: VS Code Settings (`.vscode/settings.json` or global settings)
 ```json
 {
   "cline.mcpServers": {
-    "csv-editor": {
+    "sunway-intgen-datatools": {
       "command": "uv",
       "args": [
         "tool",
         "run",
-        "csv-editor"
+        "sunway-intgen-datatools"
       ],
-      "cwd": "/path/to/csv-editor",
+      "cwd": "/path/to/sunway-intgen-datatools",
       "env": {
         "CSV_MAX_FILE_SIZE": "1024",
         "CSV_SESSION_TIMEOUT": "60",
@@ -177,7 +177,7 @@ Location: VS Code Settings (`.vscode/settings.json` or global settings)
       }
     }
   },
-  "cline.customInstructions": "When working with CSV files, use the csv-editor MCP server for data operations, analysis, and transformations."
+  "cline.customInstructions": "When working with CSV files, use the sunway-intgen-datatools MCP server for data operations, analysis, and transformations."
 }
 ```
 
@@ -188,10 +188,10 @@ Location: `~/.cline/config.json`
 {
   "mcpServers": [
     {
-      "name": "csv-editor",
+      "name": "sunway-intgen-datatools",
       "command": "uv",
-      "args": ["tool", "run", "csv-editor"],
-      "cwd": "/path/to/csv-editor",
+      "args": ["tool", "run", "sunway-intgen-datatools"],
+      "cwd": "/path/to/sunway-intgen-datatools",
       "enabled": true,
       "alwaysAllow": [
         "load_csv",
@@ -217,10 +217,10 @@ Location: `~/.windsurf/config.json` (or in VS Code settings if using Windsurf ex
   "mcp": {
     "servers": [
       {
-        "name": "csv-editor",
+        "name": "sunway-intgen-datatools",
         "command": "uv",
-        "args": ["tool", "run", "csv-editor"],
-        "cwd": "/path/to/csv-editor",
+        "args": ["tool", "run", "sunway-intgen-datatools"],
+        "cwd": "/path/to/sunway-intgen-datatools",
         "env": {
           "CSV_MAX_FILE_SIZE": "1024",
           "CSV_SESSION_TIMEOUT": "60",
@@ -243,10 +243,10 @@ If using Windsurf as a VS Code extension, add to `.vscode/settings.json`:
 ```json
 {
   "windsurf.mcpServers": {
-    "csv-editor": {
+    "sunway-intgen-datatools": {
       "command": "uv",
-      "args": ["tool", "run", "csv-editor"],
-      "cwd": "/path/to/csv-editor",
+      "args": ["tool", "run", "sunway-intgen-datatools"],
+      "cwd": "/path/to/sunway-intgen-datatools",
       "env": {
         "CSV_MAX_FILE_SIZE": "1024",
         "CSV_SESSION_TIMEOUT": "60"
@@ -273,14 +273,14 @@ Location: `~/.config/zed/settings.json`
     },
     "mcp": {
       "servers": {
-        "csv-editor": {
+        "sunway-intgen-datatools": {
           "command": "uv",
           "args": [
             "tool",
             "run",
-            "csv-editor"
+            "sunway-intgen-datatools"
           ],
-          "cwd": "/path/to/csv-editor",
+          "cwd": "/path/to/sunway-intgen-datatools",
           "env": {
             "CSV_MAX_FILE_SIZE": "1024",
             "CSV_SESSION_TIMEOUT": "60",
@@ -307,10 +307,10 @@ from fastmcp import Client
 
 config = {
     "mcpServers": {
-        "csv-editor": {
+        "sunway-intgen-datatools": {
             "command": "uv",
-            "args": ["tool", "run", "csv-editor"],
-            "cwd": "/path/to/csv-editor",
+            "args": ["tool", "run", "sunway-intgen-datatools"],
+            "cwd": "/path/to/sunway-intgen-datatools",
             "env": {
                 "CSV_MAX_FILE_SIZE": "1024",
                 "CSV_SESSION_TIMEOUT": "60"
@@ -326,7 +326,7 @@ async def use_csv_editor():
     async with client:
         # Load a CSV file
         result = await client.call_tool(
-            "csv-editor_load_csv",
+            "sunway-intgen-datatools_load_csv",
             {
                 "file_path": "/path/to/data.csv",
                 "encoding": "utf-8"
@@ -337,7 +337,7 @@ async def use_csv_editor():
         
         # Get statistics
         stats = await client.call_tool(
-            "csv-editor_get_statistics",
+            "sunway-intgen-datatools_get_statistics",
             {"session_id": session_id}
         )
         
@@ -354,8 +354,8 @@ from mcp.client.stdio import StdioServerParameters, stdio_client
 async def run_csv_editor():
     server_params = StdioServerParameters(
         command="uv",
-        args=["tool", "run", "csv-editor"],
-        cwd="/path/to/csv-editor",
+        args=["tool", "run", "sunway-intgen-datatools"],
+        cwd="/path/to/sunway-intgen-datatools",
         env={
             "CSV_MAX_FILE_SIZE": "1024",
             "CSV_SESSION_TIMEOUT": "60"
@@ -403,22 +403,22 @@ All configurations support the following environment variables:
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # Clone and install
-git clone https://github.com/santoshray02/csv-editor.git
-cd csv-editor
+git clone https://github.com/sunwayintgen/sunway-intgen-datatools.git
+cd sunway-intgen-datatools
 uv pip install -e .
 ```
 
 ### Method 2: Using pip
 ```bash
 # Clone and install
-git clone https://github.com/santoshray02/csv-editor.git
-cd csv-editor
+git clone https://github.com/sunwayintgen/sunway-intgen-datatools.git
+cd sunway-intgen-datatools
 pip install -e .
 ```
 
 ### Method 3: Using pipx (Global Installation)
 ```bash
-pipx install git+https://github.com/santoshray02/csv-editor.git
+pipx install git+https://github.com/sunwayintgen/sunway-intgen-datatools.git
 ```
 
 ## Verification
@@ -428,7 +428,7 @@ After configuration, verify the server is working:
 ### 1. Test Direct Execution
 ```bash
 # Using uv
-uv tool run csv-editor --help
+uv tool run sunway-intgen-datatools --help
 
 # Or using Python
 python -m csv_editor.server --help
@@ -440,11 +440,11 @@ python -m csv_editor.server --help
 npm install -g @modelcontextprotocol/inspector
 
 # Run inspector
-mcp-inspector uv tool run csv-editor
+mcp-inspector uv tool run sunway-intgen-datatools
 ```
 
 ### 3. Check in Your Client
-- **Claude Desktop**: Look for "csv-editor" in the MCP servers list
+- **Claude Desktop**: Look for "sunway-intgen-datatools" in the MCP servers list
 - **Continue**: Check the "MCP" tab in the Continue panel
 - **Cline**: Verify in the Cline settings or status bar
 - **Windsurf**: Check the Windsurf panel or status bar for MCP connection
@@ -501,5 +501,5 @@ Enable debug logging by setting:
 ## Support
 
 For issues or questions:
-- GitHub Issues: https://github.com/santoshray02/csv-editor/issues
-- Documentation: https://github.com/santoshray02/csv-editor#readme
+- GitHub Issues: https://github.com/sunwayintgen/sunway-intgen-datatools/issues
+- Documentation: https://github.com/sunwayintgen/sunway-intgen-datatools#readme

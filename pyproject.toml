@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sunway-intgen-datatools"
-version = "1.0.0"
+version = "2.0.0"
 description = "Sunway IntGen IIE 2.0 Data Cleaning Tools - MCP server for comprehensive data cleaning and validation"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -329,7 +329,7 @@ fail_under = 80
 
 [tool.coverage.html]
 directory = "htmlcov"
-title = "CSV Editor Coverage Report"
+title = "Sunway IntGen DataTools Coverage Report"
 
 [tool.coverage.json]
 output = "coverage.json"
@@ -337,11 +337,11 @@ pretty_print = true
 
 # Documentation
 [tool.mkdocs]
-site_name = "CSV Editor"
-site_description = "Comprehensive CSV manipulation and analysis via Model Context Protocol"
-site_author = "Santosh Ray"
-repo_url = "https://github.com/santoshray02/csv-editor"
-repo_name = "csv-editor"
+site_name = "Sunway IntGen DataTools"
+site_description = "Comprehensive data cleaning and validation via Model Context Protocol"
+site_author = "Sunway IntGen"
+repo_url = "https://github.com/sunwayintgen/sunway-intgen-datatools"
+repo_name = "sunway-intgen-datatools"
 
 [dependency-groups]
 dev = [

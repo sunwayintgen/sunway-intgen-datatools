@@ -1,7 +1,7 @@
 {
-  "name": "@santoshray02/csv-editor",
-  "version": "1.0.0",
-  "description": "MCP server for comprehensive CSV file operations",
+  "name": "@sunwayintgen/sunway-intgen-datatools",
+  "version": "2.0.0",
+  "description": "Sunway IntGen IIE 2.0 Data Cleaning Tools - MCP server for comprehensive data cleaning and validation",
   "keywords": [
     "mcp",
     "mcp-server",
@@ -12,21 +12,31 @@
     "model-context-protocol",
     "ai",
     "claude",
-    "llm"
+    "llm",
+    "data-cleaning",
+    "validation",
+    "sunway",
+    "intgen"
   ],
-  "homepage": "https://github.com/santoshray02/csv-editor#readme",
+  "homepage": "https://github.com/sunwayintgen/sunway-intgen-datatools#readme",
   "bugs": {
-    "url": "https://github.com/santoshray02/csv-editor/issues"
+    "url": "https://github.com/sunwayintgen/sunway-intgen-datatools/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/santoshray02/csv-editor.git"
+    "url": "git+https://github.com/sunwayintgen/sunway-intgen-datatools.git"
   },
   "license": "MIT",
   "author": {
-    "name": "Santosh Ray",
-    "email": "rayskumar02@gmail.com"
+    "name": "Sunway IntGen",
+    "email": "intgen@sunway.com.my"
   },
+  "contributors": [
+    {
+      "name": "Santosh Ray",
+      "email": "rayskumar02@gmail.com"
+    }
+  ],
   "type": "module",
   "scripts": {
     "build": "echo 'Python package - no JS build needed'",

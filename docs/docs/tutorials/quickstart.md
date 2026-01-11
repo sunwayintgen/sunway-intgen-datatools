@@ -5,11 +5,11 @@ title: Quick Start
 
 # Quick Start Tutorial
 
-Learn how to use CSV Editor in 10 minutes with this hands-on tutorial. We'll process a sample sales dataset step by step.
+Learn how to use Sunway IntGen DataTools in 10 minutes with this hands-on tutorial. We'll process a sample sales dataset step by step.
 
 ## Prerequisites
 
-- CSV Editor installed and configured (see [Installation Guide](../installation))
+- Sunway IntGen DataTools installed and configured (see [Installation Guide](../installation))
 - An AI assistant client (Claude Desktop, Continue, etc.) configured
 
 ## Sample Dataset
@@ -31,7 +31,7 @@ date,product,category,quantity,price,customer_id
 
 ## Step 1: Load the Data
 
-First, let's load the CSV file into CSV Editor:
+First, let's load the CSV file into Sunway IntGen DataTools:
 
 ```python
 # Load the CSV file
@@ -351,7 +351,7 @@ export_csv(sid, "api_response.json", format="json")  # For API
 
 ## Next Steps
 
-Congratulations! You've learned the basics of CSV Editor. Continue with:
+Congratulations! You've learned the basics of Sunway IntGen DataTools. Continue with:
 
 - [Advanced Filtering](./advanced-filtering) - Complex multi-condition filters
 - [Data Transformation](./data-transformation) - Advanced column operations
@@ -361,5 +361,5 @@ Congratulations! You've learned the basics of CSV Editor. Continue with:
 ## Need Help?
 
 - Check the [API Reference](../api/overview) for detailed tool documentation
-- Visit [GitHub Discussions](https://github.com/santoshray02/csv-editor/discussions) for community support
-- Report issues on [GitHub Issues](https://github.com/santoshray02/csv-editor/issues)
+- Visit [GitHub Discussions](https://github.com/sunwayintgen/sunway-intgen-datatools/discussions) for community support
+- Report issues on [GitHub Issues](https://github.com/sunwayintgen/sunway-intgen-datatools/issues)

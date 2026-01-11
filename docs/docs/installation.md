@@ -5,7 +5,7 @@ title: Installation
 
 # Installation Guide
 
-Get CSV Editor up and running in just 2 minutes! This guide covers all installation methods and client configurations.
+Get Sunway IntGen DataTools up and running in just 2 minutes! This guide covers all installation methods and client configurations.
 
 ## Prerequisites
 
@@ -24,21 +24,21 @@ Get CSV Editor up and running in just 2 minutes! This guide covers all installat
 curl -LsSf https://astral.sh/uv/install.sh | sh
 # Or on Windows: powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
 
-# Clone and install CSV Editor
-git clone https://github.com/santoshray02/csv-editor.git
-cd csv-editor
+# Clone and install Sunway IntGen DataTools
+git clone https://github.com/sunwayintgen/sunway-intgen-datatools.git
+cd sunway-intgen-datatools
 uv sync
 
 # Run the server
-uv run csv-editor
+uv run sunway-intgen-datatools
 ```
 
 ### Using pip
 
 ```bash
 # Clone the repository
-git clone https://github.com/santoshray02/csv-editor.git
-cd csv-editor
+git clone https://github.com/sunwayintgen/sunway-intgen-datatools.git
+cd sunway-intgen-datatools
 
 # Create virtual environment
 python -m venv .venv
@@ -55,7 +55,7 @@ python -m csv_editor.server
 
 ### Claude Desktop
 
-Configure Claude Desktop to use CSV Editor as an MCP server.
+Configure Claude Desktop to use Sunway IntGen DataTools as an MCP server.
 
 #### macOS
 Edit `~/Library/Application Support/Claude/claude_desktop_config.json`:
@@ -63,10 +63,10 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json`:
 ```json
 {
   "mcpServers": {
-    "csv-editor": {
+    "sunway-intgen-datatools": {
       "command": "uv",
-      "args": ["tool", "run", "csv-editor"],
-      "cwd": "/path/to/csv-editor",
+      "args": ["tool", "run", "sunway-intgen-datatools"],
+      "cwd": "/path/to/sunway-intgen-datatools",
       "env": {
         "CSV_MAX_FILE_SIZE": "1073741824",
         "CSV_SESSION_TIMEOUT": "3600"
@@ -82,10 +82,10 @@ Edit `%APPDATA%\Claude\claude_desktop_config.json`:
 ```json
 {
   "mcpServers": {
-    "csv-editor": {
+    "sunway-intgen-datatools": {
       "command": "uv",
-      "args": ["tool", "run", "csv-editor"],
-      "cwd": "C:\\path\\to\\csv-editor",
+      "args": ["tool", "run", "sunway-intgen-datatools"],
+      "cwd": "C:\\path\\to\\sunway-intgen-datatools",
       "env": {
         "CSV_MAX_FILE_SIZE": "1073741824",
         "CSV_SESSION_TIMEOUT": "3600"
@@ -101,10 +101,10 @@ Edit `~/.config/Claude/claude_desktop_config.json`:
 ```json
 {
   "mcpServers": {
-    "csv-editor": {
+    "sunway-intgen-datatools": {
       "command": "uv",
-      "args": ["tool", "run", "csv-editor"],
-      "cwd": "/home/user/csv-editor",
+      "args": ["tool", "run", "sunway-intgen-datatools"],
+      "cwd": "/home/user/sunway-intgen-datatools",
       "env": {
         "CSV_MAX_FILE_SIZE": "1073741824",
         "CSV_SESSION_TIMEOUT": "3600"
@@ -122,10 +122,10 @@ Edit `~/.continue/config.json`:
 ```json
 {
   "mcpServers": {
-    "csv-editor": {
+    "sunway-intgen-datatools": {
       "command": "uv",
-      "args": ["tool", "run", "csv-editor"],
-      "cwd": "/path/to/csv-editor"
+      "args": ["tool", "run", "sunway-intgen-datatools"],
+      "cwd": "/path/to/sunway-intgen-datatools"
     }
   }
 }
@@ -137,10 +137,10 @@ Add to VS Code settings (`settings.json`):
 ```json
 {
   "cline.mcpServers": {
-    "csv-editor": {
+    "sunway-intgen-datatools": {
       "command": "uv",
-      "args": ["tool", "run", "csv-editor"],
-      "cwd": "/path/to/csv-editor"
+      "args": ["tool", "run", "sunway-intgen-datatools"],
+      "cwd": "/path/to/sunway-intgen-datatools"
     }
   }
 }
@@ -148,7 +148,7 @@ Add to VS Code settings (`settings.json`):
 
 ### Other Clients
 
-For detailed configuration of other clients (Windsurf, Zed, etc.), see [MCP_CONFIG.md](https://github.com/santoshray02/csv-editor/blob/main/MCP_CONFIG.md).
+For detailed configuration of other clients (Windsurf, Zed, etc.), see [MCP_CONFIG.md](https://github.com/sunwayintgen/sunway-intgen-datatools/blob/main/MCP_CONFIG.md).
 
 ## Advanced Installation
 
@@ -177,12 +177,12 @@ pre-commit install
 ### Global Installation with pipx
 
 ```bash
-pipx install git+https://github.com/santoshray02/csv-editor.git
+pipx install git+https://github.com/sunwayintgen/sunway-intgen-datatools.git
 ```
 
 ## Environment Variables
 
-Configure CSV Editor behavior with these environment variables:
+Configure Sunway IntGen DataTools behavior with these environment variables:
 
 | Variable | Default | Description |
 |----------|---------|-------------|
@@ -198,10 +198,10 @@ Configure CSV Editor behavior with these environment variables:
 
 ```bash
 # Check if server starts
-uv run csv-editor --help
+uv run sunway-intgen-datatools --help
 
 # Run with verbose output
-CSV_LOG_LEVEL=DEBUG uv run csv-editor
+CSV_LOG_LEVEL=DEBUG uv run sunway-intgen-datatools
 ```
 
 ### Test with MCP Inspector
@@ -211,12 +211,12 @@ CSV_LOG_LEVEL=DEBUG uv run csv-editor
 npm install -g @modelcontextprotocol/inspector
 
 # Test the server
-mcp-inspector uv tool run csv-editor
+mcp-inspector uv tool run sunway-intgen-datatools
 ```
 
 ### Verify in Your Client
 
-1. **Claude Desktop**: Look for "csv-editor" in the MCP servers list
+1. **Claude Desktop**: Look for "sunway-intgen-datatools" in the MCP servers list
 2. **VS Code**: Check the extension's MCP panel
 3. **Command Line**: Run a test command
 
@@ -226,8 +226,8 @@ mcp-inspector uv tool run csv-editor
 
 #### Server not starting
 - Check Python version: `python --version` (must be 3.8+)
-- Verify installation: `uv run csv-editor --version`
-- Check logs: `CSV_LOG_LEVEL=DEBUG uv run csv-editor`
+- Verify installation: `uv run sunway-intgen-datatools --version`
+- Check logs: `CSV_LOG_LEVEL=DEBUG uv run sunway-intgen-datatools`
 
 #### Client can't connect
 - Verify the path in your configuration is correct
@@ -240,13 +240,13 @@ mcp-inspector uv tool run csv-editor
 
 ### Getting Help
 
-- [GitHub Issues](https://github.com/santoshray02/csv-editor/issues)
-- [GitHub Discussions](https://github.com/santoshray02/csv-editor/discussions)
-- [Documentation](https://csv-editor-docs.vercel.app)
+- [GitHub Issues](https://github.com/sunwayintgen/sunway-intgen-datatools/issues)
+- [GitHub Discussions](https://github.com/sunwayintgen/sunway-intgen-datatools/discussions)
+- [Documentation](https://sunway-intgen-datatools-docs.vercel.app)
 
 ## Next Steps
 
-Now that CSV Editor is installed, continue to:
+Now that Sunway IntGen DataTools is installed, continue to:
 - [Quick Start Tutorial](./tutorials/quickstart) - Learn the basics
 - [API Reference](./api/overview) - Explore all available tools
 - [Examples](./examples) - See real-world use cases

@@ -5,7 +5,7 @@ title: API Overview
 
 # API Reference Overview
 
-CSV Editor provides a comprehensive set of tools for CSV manipulation through the Model Context Protocol (MCP). This reference documents all available tools, their parameters, and usage examples.
+Sunway IntGen DataTools provides a comprehensive set of tools for CSV manipulation through the Model Context Protocol (MCP). This reference documents all available tools, their parameters, and usage examples.
 
 ## Tool Categories
 

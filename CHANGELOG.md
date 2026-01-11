@@ -5,6 +5,31 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2025-01-11
+
+### Changed
+- **Rebranded**: Forked from CSV Editor to Sunway IntGen DataTools for IIE 2.0
+- **Package name**: `sunway-intgen-datatools`
+- **Repository**: https://github.com/sunwayintgen/sunway-intgen-datatools
+
+### Added
+- **clean_text**: 10 text cleaning operations (lowercase, uppercase, titlecase, strip, normalize_whitespace, strip_html, normalize_unicode, expand_abbreviations, remove_special_chars, regex_replace)
+- **normalize_datetime**: Parse various date formats to ISO 8601 with timezone support
+- **validate_contact**: Phone validation (libphonenumber) and email validation with typo correction
+- **parse_address**: Extract street_number, street_name, unit, city, state, postal_code, country
+- **generate_report**: PDF/HTML/JSON data quality reports with quality scores
+- Comprehensive test suite (110 tests) for all new tools
+- CLAUDE.md following Anthropic best practices
+
+### Dependencies Added
+- phonenumbers (libphonenumber port)
+- email-validator
+- usaddress
+- reportlab
+- jinja2
+- python-dateutil
+- pytz
+
 ## [1.0.1] - 2025-08-13
 
 ### Changed
@@ -56,4 +81,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Type-safe with mypy
 - 100% test coverage
 
-[1.0.0]: https://github.com/santoshray02/csv-editor/releases/tag/v1.0.0
+[2.0.0]: https://github.com/sunwayintgen/sunway-intgen-datatools/releases/tag/v2.0.0
+[1.0.0]: https://github.com/sunwayintgen/sunway-intgen-datatools/releases/tag/v1.0.0

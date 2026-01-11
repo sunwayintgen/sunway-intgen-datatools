@@ -1,6 +1,6 @@
-# Alternative Publishing Strategy for CSV Editor
+# Alternative Publishing Strategy for Sunway IntGen DataTools
 
-Since the name `csv-editor` conflicts with existing PyPI packages, we'll use alternative distribution methods while keeping our preferred name.
+Alternative distribution methods for the Sunway IntGen DataTools package.
 
 ## 🎯 Publishing Strategy
 
@@ -12,13 +12,13 @@ Since the name `csv-editor` conflicts with existing PyPI packages, we'll use alt
 **Installation**:
 ```bash
 # Install directly from GitHub
-pip install git+https://github.com/santoshray02/csv-editor.git
+pip install git+https://github.com/sunwayintgen/sunway-intgen-datatools.git
 
 # Or using uv
-uv pip install git+https://github.com/santoshray02/csv-editor.git
+uv pip install git+https://github.com/sunwayintgen/sunway-intgen-datatools.git
 
 # Install specific version
-pip install git+https://github.com/santoshray02/csv-editor.git@v1.0.1
+pip install git+https://github.com/sunwayintgen/sunway-intgen-datatools.git@v1.0.1
 ```
 
 ### 2. **GitHub Packages** (Python Package Registry)
@@ -29,7 +29,7 @@ pip install git+https://github.com/santoshray02/csv-editor.git@v1.0.1
 **Setup**:
 ```bash
 # Configure pip for GitHub Packages
-pip config set global.extra-index-url https://pypi.pkg.github.com/santoshray02/
+pip config set global.extra-index-url https://pypi.pkg.github.com/sunwayintgen/
 ```
 
 ### 3. **Conda-Forge** (Future)
@@ -50,12 +50,12 @@ pip config set global.extra-index-url https://pypi.pkg.github.com/santoshray02/
 uv build
 
 # Publish to GitHub Releases (manual)
-# 1. Go to https://github.com/santoshray02/csv-editor/releases
+# 1. Go to https://github.com/sunwayintgen/sunway-intgen-datatools/releases
 # 2. Create new release with tag v1.0.1
 # 3. Upload dist/*.whl and dist/*.tar.gz files
 
 # Or use GitHub CLI
-gh release create v1.0.1 dist/*.whl dist/*.tar.gz --title "CSV Editor v1.0.1" --notes-file CHANGELOG.md
+gh release create v1.0.1 dist/*.whl dist/*.tar.gz --title "Sunway IntGen DataTools v1.0.1" --notes-file CHANGELOG.md
 ```
 
 ### Automated Publishing
@@ -67,20 +67,20 @@ gh release create v1.0.1 dist/*.whl dist/*.tar.gz --title "CSV Editor v1.0.1" --
 
 ### Method 1: Direct from GitHub (Recommended)
 ```bash
-pip install git+https://github.com/santoshray02/csv-editor.git
+pip install git+https://github.com/sunwayintgen/sunway-intgen-datatools.git
 ```
 
 ### Method 2: Download and Install
 ```bash
 # Download from releases page
-wget https://github.com/santoshray02/csv-editor/releases/download/v1.0.1/csv_editor-1.0.1-py3-none-any.whl
+wget https://github.com/sunwayintgen/sunway-intgen-datatools/releases/download/v1.0.1/csv_editor-1.0.1-py3-none-any.whl
 pip install csv_editor-1.0.1-py3-none-any.whl
 ```
 
 ### Method 3: Clone and Install
 ```bash
-git clone https://github.com/santoshray02/csv-editor.git
-cd csv-editor
+git clone https://github.com/sunwayintgen/sunway-intgen-datatools.git
+cd sunway-intgen-datatools
 pip install -e .
 ```
 
@@ -109,7 +109,7 @@ pip install -e .
 ## 📈 Advantages of This Approach
 
 ### ✅ **Benefits**
-- **Keep preferred name** (`csv-editor`)
+- **Keep preferred name** (`sunway-intgen-datatools`)
 - **No naming conflicts**
 - **Direct GitHub integration**
 - **Professional appearance**
@@ -128,17 +128,17 @@ pip install -e .
 If we want to publish to PyPI later:
 
 ### Option 1: **Request Name Release**
-- Contact current `csv-editor` package owner
+- Contact current `sunway-intgen-datatools` package owner
 - Request name transfer if package is abandoned
 
 ### Option 2: **Alternative Names**
 - `csv-mcp-editor`
-- `mcp-csv-editor` 
-- `csv-editor-mcp`
+- `mcp-sunway-intgen-datatools` 
+- `sunway-intgen-datatools-mcp`
 - `fastmcp-csv`
 
 ### Option 3: **Namespace Package**
-- `santoshray02-csv-editor`
+- `sunwayintgen-datatools`
 - Use personal/org namespace
 
 ## 📊 Success Metrics

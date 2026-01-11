@@ -6,9 +6,9 @@
 [![FastMCP](https://img.shields.io/badge/Built%20with-FastMCP-purple)](https://github.com/jlowin/fastmcp)
 [![IIE 2.0](https://img.shields.io/badge/Sunway%20IntGen-IIE%202.0-orange)](https://sunway.com.my)
 
-**Sunway IntGen DataTools** is an enterprise-grade MCP server for comprehensive data cleaning and validation. Built for the Sunway IntGen IIE 2.0 platform, it provides AI assistants with powerful tools to clean, validate, and transform data for ingestion workflows.
+**Sunway IntGen DataTools** provides enterprise-grade data cleaning and validation via Model Context Protocol. Built for Sunway IntGen IIE 2.0 platform, it exposes 40+ MCP tools for CSV manipulation, data analysis, and specialized cleaning operations to AI assistants.
 
-> Fork of [CSV Editor MCP](https://github.com/santoshray02/csv-editor) with 5 additional data cleaning tools.
+> Fork of [CSV Editor MCP](https://github.com/santoshray02/csv-editor) with 5 specialized data cleaning tools (text cleaning, date normalization, contact validation, address parsing, report generation).
 
 ## 🎯 Target Industries
 
@@ -16,13 +16,13 @@
 - **Retail/E-commerce**: Orders, products, customer data, addresses
 - **Manufacturing/Logistics**: Production data, serial numbers, timestamps
 
-## ⚡ Demo Goals
+## ⚡ Capabilities
 
-| Goal | How We Deliver |
-|------|---------------|
-| "This saves us hours" | Automated text cleaning, date normalization, contact validation |
-| "This catches things we miss" | Phone/email validation, duplicate detection, quality scoring |
-| "This is enterprise-ready" | PDF reports, audit trail, undo/redo, session management |
+| Feature | Description |
+|---------|-------------|
+| **Automated Cleaning** | Text normalization, date parsing, contact validation, address extraction |
+| **Data Quality** | Phone/email validation, duplicate detection, outlier identification, quality scoring |
+| **Enterprise Features** | PDF/HTML/JSON reports, operation history, undo/redo, multi-session isolation |
 
 ## 🚀 Quick Start
 
@@ -56,25 +56,24 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json`:
 }
 ```
 
-## 📚 All Tools (40+)
+## 📚 Tool Catalog (40+ total)
 
-### Original CSV Editor Tools
+### Core CSV Editor Tools (35 tools)
 
 | Category | Tools |
 |----------|-------|
-| **I/O** | `load_csv`, `load_csv_from_url`, `load_csv_from_content`, `export_csv` |
-| **Transform** | `filter_rows`, `sort_data`, `select_columns`, `rename_columns`, `add_column`, `remove_columns`, `update_column` |
-| **Clean** | `fill_missing_values`, `remove_duplicates`, `change_column_type` |
+| **I/O** | `load_csv`, `load_csv_from_url`, `load_csv_from_content`, `export_csv`, `get_session_info`, `list_sessions`, `close_session` |
+| **Transform** | `filter_rows`, `sort_data`, `select_columns`, `rename_columns`, `add_column`, `remove_columns`, `change_column_type`, `fill_missing_values`, `remove_duplicates`, `update_column` |
 | **Analyze** | `get_statistics`, `get_column_statistics`, `get_correlation_matrix`, `group_by_aggregate`, `get_value_counts`, `detect_outliers`, `profile_data` |
 | **Validate** | `validate_schema`, `check_data_quality`, `find_anomalies` |
 | **History** | `undo`, `redo`, `get_history`, `restore_to_operation`, `clear_history`, `export_history` |
 | **Auto-Save** | `configure_auto_save`, `disable_auto_save`, `get_auto_save_status`, `trigger_manual_save` |
 
-### 🆕 Sunway IntGen DataTools Additions
+### Sunway IntGen DataTools Additions (5 specialized tools)
 
 #### Tool 5: Text Cleaner (`clean_text`)
 
-Clean and normalize text with 10 operations:
+Normalizes text with 10 chainable operations:
 
 ```python
 clean_text(
@@ -88,18 +87,18 @@ clean_text(
 |-----------|-------------|
 | `lowercase` | Convert to lowercase |
 | `uppercase` | Convert to uppercase |
-| `titlecase` | Capitalize Each Word |
+| `titlecase` | Capitalize each word |
 | `strip` | Remove leading/trailing whitespace |
-| `normalize_whitespace` | Collapse multiple spaces |
+| `normalize_whitespace` | Collapse multiple spaces to single space |
 | `strip_html` | Remove HTML tags, decode entities |
 | `normalize_unicode` | NFC normalization, remove zero-width chars |
-| `expand_abbreviations` | St. → Street, Rd. → Road, etc. |
-| `remove_special_chars` | Keep only alphanumeric + spaces |
-| `regex_replace` | Custom pattern replacement |
+| `expand_abbreviations` | Expand St. to Street, Rd. to Road, etc. |
+| `remove_special_chars` | Keep only alphanumeric and spaces |
+| `regex_replace` | Custom pattern replacement (with custom_patterns param) |
 
 #### Tool 6: Date/Time Normalizer (`normalize_datetime`)
 
-Parse various date formats and output ISO 8601:
+Parses various date formats and outputs ISO 8601 or custom format:
 
 ```python
 normalize_datetime(
@@ -111,13 +110,13 @@ normalize_datetime(
 ```
 
 **Supported input formats (auto-detected):**
-- `2024-01-15`, `01/15/2024`, `15-01-2024`
-- `Jan 15, 2024`, `January 15, 2024`
-- `2024-01-15T14:30:00Z`
+- Numeric: `2024-01-15`, `01/15/2024`, `15-01-2024`
+- Text: `Jan 15, 2024`, `January 15, 2024`
+- ISO 8601: `2024-01-15T14:30:00Z` with timezone conversion
 
 #### Tool 7: Contact Validator (`validate_contact`)
 
-Validate phone numbers (global) and emails:
+Validates phone numbers and emails with normalization and typo correction:
 
 ```python
 validate_contact(
@@ -125,60 +124,65 @@ validate_contact(
     phone_columns=["phone"],
     email_columns=["email"],
     phone_default_region="SG",  # or "US", "MY", etc.
-    email_fix_typos=True,  # Corrects gmial.com → gmail.com
+    email_fix_typos=True,  # Corrects gmial.com to gmail.com, etc.
 )
 ```
 
 **Capabilities:**
-- Phone: Google libphonenumber for global validation, E.164 formatting
-- Email: RFC 5322 validation, common typo corrections
+- **Phone**: Google libphonenumber for global validation, E.164 format normalization
+- **Email**: RFC 5322 validation, common domain typo corrections (1000+ patterns)
 
 #### Tool 8: Address Parser (`parse_address`)
 
-Extract structured components from addresses:
+Extracts structured address components from unstructured text:
 
 ```python
 parse_address(
     session_id="...",
     columns=["address"],
-    country_hint="US",
+    country_hint="US",  # Improves parsing for regional formats
     expand_abbreviations=True,
 )
 ```
 
-**Output columns:**
+**Output columns created:**
 - `street_number`, `street_name`, `unit`
 - `city`, `state`, `postal_code`, `country`
 
+**Supported regions**: US, UK, Singapore, Malaysia (others parse with country_hint)
+
 #### Tool 9: Report Generator (`generate_report`)
 
-Generate data cleaning reports with quality scores:
+Generates data cleaning reports with quality metrics and operation history:
 
 ```python
 generate_report(
     session_id="...",
     format="pdf",  # or "html", "json"
     output_path="report.pdf",
+    include_samples=True,
+    max_samples=10,
 )
 ```
 
-**Report includes:**
+**Report contents:**
 - Executive summary with quality score (0-100)
-- Before/after comparison
+- Before/after data comparison
 - Detailed quality metrics (completeness, consistency, validity)
-- Sample changes
+- Sample rows showing transformations (configurable)
+- Operation history audit trail
 
 ## 📊 Sample Demo Data
 
-Three industry-specific dirty datasets included for demos:
+Three industry-specific datasets provided to demonstrate cleaning workflows:
 
-| File | Industry | Issues Included |
-|------|----------|-----------------|
-| `samples/healthcare_dirty.csv` | Healthcare | Mixed date formats, phone formats, name inconsistencies, duplicates |
-| `samples/retail_dirty.csv` | Retail | HTML in descriptions, price formats, messy addresses |
-| `samples/manufacturing_dirty.csv` | Manufacturing | Timestamps, outliers, encoding issues, serial numbers |
+| File | Industry | Data Issues |
+|------|----------|-------------|
+| `samples/healthcare_dirty.csv` | Healthcare | Mixed date formats, phone formats, name inconsistencies, duplicate records |
+| `samples/retail_dirty.csv` | Retail | HTML in descriptions, inconsistent price formats, unstructured addresses |
+| `samples/manufacturing_dirty.csv` | Manufacturing | Inconsistent timestamps, statistical outliers, encoding variations, serial numbers |
 
-## 💡 Demo Workflow
+## 💡 Example Workflow
 
 ```python
 # 1. Load dirty data
@@ -220,15 +224,26 @@ pytest tests/test_text_cleaning.py -v
 
 ## 📦 Dependencies
 
-### New dependencies (in addition to CSV Editor)
+### Core Data Processing
+- `pandas>=2.2.3` - Data manipulation and CSV operations
+- `numpy>=2.1.3` - Numerical operations
+- `pyarrow>=17.0.0` - Parquet format support
+- `python-dateutil>=2.9.0` - Date parsing utilities
+- `pytz>=2024.2` - Timezone handling
 
+### Sunway IntGen Specialized Tools
 | Package | Purpose |
 |---------|---------|
-| `phonenumbers` | Google libphonenumber for phone validation |
-| `email-validator` | RFC 5322 email validation |
-| `usaddress` | US address parsing (optional) |
-| `reportlab` | PDF report generation |
-| `jinja2` | HTML templating |
+| `phonenumbers>=8.13.0` | Google libphonenumber for global phone validation |
+| `email-validator>=2.0.0` | RFC 5322 email validation with typo detection |
+| `usaddress>=0.5.10` | Structured address parsing |
+| `reportlab>=4.0.0` | PDF report generation |
+| `jinja2>=3.1.0` | HTML templating for reports |
+
+### Infrastructure
+- `fastmcp>=2.11.3` - Model Context Protocol framework
+- `pydantic>=2.10.4` - Data validation and serialization
+- `aiofiles>=24.1.0` - Async file I/O
 
 ## ⚙️ Configuration
 

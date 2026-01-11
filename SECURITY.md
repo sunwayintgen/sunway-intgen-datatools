@@ -2,21 +2,22 @@
 
 ## Supported Versions
 
-We actively support the following versions of CSV Editor:
+We actively support the following versions of Sunway IntGen DataTools:
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 1.0.x   | :white_check_mark: |
+| 2.0.x   | :white_check_mark: |
+| 1.0.x   | :x:                |
 | < 1.0   | :x:                |
 
 ## Reporting a Vulnerability
 
-We take security vulnerabilities seriously. If you discover a security vulnerability in CSV Editor, please report it responsibly.
+We take security vulnerabilities seriously. If you discover a security vulnerability in Sunway IntGen DataTools, please report it responsibly.
 
 ### How to Report
 
-1. **Email**: Send details to rayskumar02@gmail.com
-2. **Subject**: Include "CSV Editor Security" in the subject line
+1. **GitHub Issues**: https://github.com/sunwayintgen/sunway-intgen-datatools/issues (for non-sensitive issues)
+2. **Subject**: Include "Security" in the title
 3. **Details**: Provide a detailed description of the vulnerability
 
 ### What to Include
@@ -34,7 +35,7 @@ We take security vulnerabilities seriously. If you discover a security vulnerabi
 
 ### Security Best Practices
 
-When using CSV Editor:
+When using Sunway IntGen DataTools:
 
 1. **Input Validation**: Always validate CSV files before processing
 2. **File Permissions**: Ensure proper file permissions for CSV files
@@ -51,11 +52,11 @@ When using CSV Editor:
 
 ### Security Features
 
-CSV Editor includes several security features:
+Sunway IntGen DataTools includes several security features:
 
 - Input sanitization for CSV data
 - File path validation to prevent directory traversal
 - Memory usage limits to prevent DoS attacks
 - Error handling to prevent information disclosure
 
-Thank you for helping keep CSV Editor secure!
+Thank you for helping keep Sunway IntGen DataTools secure!

@@ -1,6 +1,6 @@
-# Contributing to CSV Editor
+# Contributing to Sunway IntGen DataTools
 
-Thank you for your interest in contributing to CSV Editor! This guide will help you get started with contributing to the project.
+Thank you for your interest in contributing to Sunway IntGen DataTools! This guide will help you get started with contributing to the project.
 
 ## Table of Contents
 
@@ -29,12 +29,12 @@ By participating in this project, you agree to abide by our Code of Conduct:
 1. **Fork the repository** on GitHub
 2. **Clone your fork** locally:
    ```bash
-   git clone https://github.com/santoshray02/csv-editor.git
-   cd csv-editor
+   git clone https://github.com/sunwayintgen/sunway-intgen-datatools.git
+   cd sunway-intgen-datatools
    ```
 3. **Add upstream remote**:
    ```bash
-   git remote add upstream https://github.com/santoshray02/csv-editor.git
+   git remote add upstream https://github.com/sunwayintgen/sunway-intgen-datatools.git
    ```
 
 ## Development Setup
@@ -413,4 +413,4 @@ Contributors are recognized in:
 - Release notes
 - Project README
 
-Thank you for contributing to CSV Editor! 🎉
+Thank you for contributing to Sunway IntGen DataTools!

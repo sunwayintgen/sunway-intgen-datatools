@@ -1,12 +1,12 @@
-# Publishing Guide for CSV Editor
+# Publishing Guide for Sunway IntGen DataTools
 
-This guide covers publishing your CSV Editor package to PyPI and other repositories for maximum visibility.
+This guide covers publishing the Sunway IntGen DataTools package to PyPI and other repositories for maximum visibility.
 
 ## 🎯 Publishing Strategy
 
 ### 1. PyPI (Python Package Index) - Primary
 - **Main distribution channel** for Python packages
-- **Easy installation** via `pip install csv-editor`
+- **Easy installation** via `pip install sunway-intgen-datatools`
 - **Automatic dependency management**
 
 ### 2. GitHub Packages
@@ -40,7 +40,7 @@ git push origin v1.0.0
 ```
 
 2. **Create GitHub Release**:
-   - Go to https://github.com/santoshray02/csv-editor/releases
+   - Go to https://github.com/sunwayintgen/sunway-intgen-datatools/releases
    - Click "Create a new release"
    - Tag: `v1.0.0`
    - Title: `CSV Editor v1.0.0`
@@ -133,7 +133,7 @@ export TWINE_PASSWORD=pypi-your-api-token-here
 ## 📊 Package Analytics
 
 ### Track your package performance:
-- **PyPI Stats**: https://pypistats.org/packages/csv-editor
+- **PyPI Stats**: https://pypistats.org/packages/sunway-intgen-datatools
 - **GitHub Insights**: Repository analytics
 - **Download counts**: Monitor adoption
 
