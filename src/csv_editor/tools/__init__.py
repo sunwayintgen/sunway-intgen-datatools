@@ -11,6 +11,9 @@ from . import datetime_normalizer
 from . import contact_validator
 from . import address_parser
 from . import report_generator
+# Enhanced data cleaning tools (v2.1)
+from . import fuzzy_duplicates
+from . import missing_analyzer
 
 __all__ = [
     "io_operations",
@@ -24,4 +27,7 @@ __all__ = [
     "contact_validator",
     "address_parser",
     "report_generator",
+    # Enhanced data cleaning tools (v2.1)
+    "fuzzy_duplicates",
+    "missing_analyzer",
 ]

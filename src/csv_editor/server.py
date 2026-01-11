@@ -597,6 +597,11 @@ async def normalize_datetime(
     input_formats: Optional[List[str]] = None,
     output_format: str = "iso8601",
     timezone: Optional[str] = None,
+    detect_per_row: bool = True,
+    min_confidence: float = 0.0,
+    return_format_stats: bool = True,
+    ambiguous_date_handling: str = "day_first",
+    use_dominant_format: bool = False,
     ctx: Context = None
 ) -> Dict[str, Any]:
     """
@@ -604,8 +609,18 @@ async def normalize_datetime(
 
     Supports auto-detection of common formats (DD/MM/YYYY, MM-DD-YYYY, etc.)
     or explicit input_formats. Output to ISO 8601 or custom format.
+
+    Enhanced features:
+    - detect_per_row: Per-row format detection (handles mixed formats)
+    - ambiguous_date_handling: 'day_first' or 'month_first' for dates like 01/02/2024
+    - use_dominant_format: Apply most common format to ambiguous dates
+    - return_format_stats: Get format distribution and confidence breakdown
     """
-    return await _normalize_datetime(session_id, columns, input_formats, output_format, timezone, ctx)
+    return await _normalize_datetime(
+        session_id, columns, input_formats, output_format, timezone,
+        detect_per_row, min_confidence, return_format_stats,
+        ambiguous_date_handling, use_dominant_format, ctx
+    )
 
 
 @mcp.tool
@@ -664,6 +679,72 @@ async def generate_report(
     Includes: quality score, before/after comparison, operation history.
     """
     return await _generate_report(session_id, format, output_path, include_samples, max_samples, ctx)
+
+
+# ============================================================================
+# SUNWAY INTGEN DATATOOLS - ENHANCED DATA CLEANING TOOLS (v2.1)
+# ============================================================================
+
+from .tools.fuzzy_duplicates import detect_fuzzy_duplicates as _detect_fuzzy_duplicates
+from .tools.missing_analyzer import analyze_missing_values as _analyze_missing_values
+
+
+@mcp.tool
+async def detect_fuzzy_duplicates(
+    session_id: str,
+    columns: List[str],
+    threshold: float = 0.85,
+    algorithm: str = "jaro_winkler",
+    weights: Optional[Dict[str, float]] = None,
+    action: str = "flag",
+    keep: str = "first",
+    block_column: Optional[str] = None,
+    max_comparisons: int = 100000,
+    ctx: Context = None
+) -> Dict[str, Any]:
+    """
+    Detect near-duplicate records using string similarity algorithms.
+
+    Finds records that are similar but not exactly identical, useful for
+    deduplication of messy data (typos, formatting differences).
+
+    Algorithms: 'jaro_winkler' (best for names), 'levenshtein', 'ratio'
+    Actions: 'flag' (identify only) or 'merge' (combine duplicates)
+    Keep: 'first', 'last', or 'most_complete' (fewest nulls)
+
+    Use block_column to improve performance by only comparing within groups
+    (e.g., block_column='state' only compares records in same state).
+    """
+    return await _detect_fuzzy_duplicates(
+        session_id, columns, threshold, algorithm, weights,
+        action, keep, block_column, max_comparisons, ctx
+    )
+
+
+@mcp.tool
+async def analyze_missing_values(
+    session_id: str,
+    columns: Optional[List[str]] = None,
+    include_correlations: bool = True,
+    include_pattern_detection: bool = True,
+    correlation_threshold: float = 0.3,
+    ctx: Context = None
+) -> Dict[str, Any]:
+    """
+    Analyze missing values to detect patterns and recommend imputation strategies.
+
+    Detects missingness patterns:
+    - MCAR (Missing Completely At Random): Safe for simple imputation
+    - MAR (Missing At Random): Depends on other columns, use regression
+    - MNAR (Missing Not At Random): May require domain expertise
+
+    Returns per-column analysis with recommendations, missingness correlations
+    (which columns are missing together), and overall data quality summary.
+    """
+    return await _analyze_missing_values(
+        session_id, columns, include_correlations,
+        include_pattern_detection, correlation_threshold, ctx
+    )
 
 
 # ============================================================================

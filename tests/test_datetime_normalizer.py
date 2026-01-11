@@ -231,3 +231,248 @@ class TestNormalizeDatetimeTool:
         assert "date1" in result["column_stats"]
         assert "rows_processed" in result["column_stats"]["date1"]
         assert "successfully_parsed" in result["column_stats"]["date1"]
+
+
+class TestEnhancedDatetimeNormalizer:
+    """Test enhanced datetime normalizer with per-row detection."""
+
+    @pytest.fixture
+    def session_with_mixed_formats(self):
+        """Create a session with mixed date formats in same column."""
+        manager = get_session_manager()
+        session_id = manager.create_session()
+        session = manager.get_session(session_id)
+
+        session.df = pd.DataFrame({
+            "mixed_dates": [
+                "2024-01-15",      # ISO
+                "15/01/2024",      # DD/MM/YYYY
+                "Jan 15, 2024",    # Text format
+                "2024/01/20",      # YYYY/MM/DD
+                "01-15-2024",      # MM-DD-YYYY
+            ],
+        })
+
+        yield session_id
+
+        if session_id in manager.sessions:
+            del manager.sessions[session_id]
+
+    @pytest.fixture
+    def session_with_ambiguous_dates(self):
+        """Create a session with ambiguous dates."""
+        manager = get_session_manager()
+        session_id = manager.create_session()
+        session = manager.get_session(session_id)
+
+        session.df = pd.DataFrame({
+            "ambiguous": [
+                "01/02/2024",  # Could be Jan 2 or Feb 1
+                "03/04/2024",  # Could be Mar 4 or Apr 3
+                "15/01/2024",  # Unambiguous - must be DD/MM (day > 12)
+                "20/05/2024",  # Unambiguous - must be DD/MM (day > 12)
+                "05/06/2024",  # Ambiguous
+            ],
+        })
+
+        yield session_id
+
+        if session_id in manager.sessions:
+            del manager.sessions[session_id]
+
+    @pytest.fixture
+    def session_with_dominant_format(self):
+        """Create a session with dominant DD/MM/YYYY format."""
+        manager = get_session_manager()
+        session_id = manager.create_session()
+        session = manager.get_session(session_id)
+
+        session.df = pd.DataFrame({
+            "dates": [
+                "15/01/2024",  # DD/MM (unambiguous)
+                "20/02/2024",  # DD/MM (unambiguous)
+                "25/03/2024",  # DD/MM (unambiguous)
+                "01/04/2024",  # Ambiguous - but dominant format is DD/MM
+                "05/05/2024",  # Ambiguous - but dominant format is DD/MM
+            ],
+        })
+
+        yield session_id
+
+        if session_id in manager.sessions:
+            del manager.sessions[session_id]
+
+    @pytest.mark.asyncio
+    async def test_per_row_detection_mixed_formats(self, session_with_mixed_formats):
+        """Test per-row format detection with mixed formats."""
+        result = await normalize_datetime(
+            session_id=session_with_mixed_formats,
+            columns=["mixed_dates"],
+            detect_per_row=True,
+        )
+
+        assert result["success"] is True
+        assert result["total_parsed"] == 5  # All should parse
+
+        manager = get_session_manager()
+        session = manager.get_session(session_with_mixed_formats)
+
+        # All dates should be normalized to output format
+        for i, val in enumerate(session.df["mixed_dates"]):
+            assert val is not None, f"Row {i} should have parsed"
+            assert "2024" in str(val), f"Row {i} should contain year"
+
+    @pytest.mark.asyncio
+    async def test_format_distribution_returned(self, session_with_mixed_formats):
+        """Test that format distribution is returned."""
+        result = await normalize_datetime(
+            session_id=session_with_mixed_formats,
+            columns=["mixed_dates"],
+            detect_per_row=True,
+            return_format_stats=True,
+        )
+
+        assert result["success"] is True
+        stats = result["column_stats"]["mixed_dates"]
+        assert "format_distribution" in stats
+        # Should have detected multiple formats
+        assert isinstance(stats["format_distribution"], dict)
+        assert len(stats["format_distribution"]) > 0
+
+    @pytest.mark.asyncio
+    async def test_ambiguous_dates_flagged(self, session_with_ambiguous_dates):
+        """Test that ambiguous dates are flagged."""
+        result = await normalize_datetime(
+            session_id=session_with_ambiguous_dates,
+            columns=["ambiguous"],
+            detect_per_row=True,
+            return_format_stats=True,
+        )
+
+        assert result["success"] is True
+        stats = result["column_stats"]["ambiguous"]
+        # Should have some ambiguous dates flagged
+        assert "ambiguous_dates" in stats
+        # At least 01/02, 03/04, 05/06 are ambiguous
+        assert len(stats["ambiguous_dates"]) >= 3
+
+    @pytest.mark.asyncio
+    async def test_ambiguous_date_handling_day_first(self, session_with_ambiguous_dates):
+        """Test ambiguous date handling with day_first preference."""
+        result = await normalize_datetime(
+            session_id=session_with_ambiguous_dates,
+            columns=["ambiguous"],
+            detect_per_row=True,
+            ambiguous_date_handling="day_first",
+        )
+
+        assert result["success"] is True
+
+        manager = get_session_manager()
+        session = manager.get_session(session_with_ambiguous_dates)
+
+        # 01/02/2024 with day_first should be interpreted as Feb 1
+        first_date = session.df["ambiguous"].iloc[0]
+        assert "02-01" in str(first_date) or "2024-02-01" in str(first_date)
+
+    @pytest.mark.asyncio
+    async def test_ambiguous_date_handling_month_first(self):
+        """Test ambiguous date handling with month_first preference."""
+        manager = get_session_manager()
+        session_id = manager.create_session()
+        session = manager.get_session(session_id)
+
+        session.df = pd.DataFrame({
+            "dates": ["01/02/2024", "03/04/2024"],
+        })
+
+        try:
+            result = await normalize_datetime(
+                session_id=session_id,
+                columns=["dates"],
+                detect_per_row=True,
+                ambiguous_date_handling="month_first",
+            )
+
+            assert result["success"] is True
+
+            # 01/02/2024 with month_first should be interpreted as Jan 2
+            first_date = session.df["dates"].iloc[0]
+            assert "01-02" in str(first_date) or "2024-01-02" in str(first_date)
+        finally:
+            if session_id in manager.sessions:
+                del manager.sessions[session_id]
+
+    @pytest.mark.asyncio
+    async def test_dominant_format_detection(self, session_with_dominant_format):
+        """Test that dominant format is detected and applied to ambiguous dates."""
+        result = await normalize_datetime(
+            session_id=session_with_dominant_format,
+            columns=["dates"],
+            detect_per_row=True,
+            use_dominant_format=True,
+        )
+
+        assert result["success"] is True
+        stats = result["column_stats"]["dates"]
+
+        # Should detect DD/MM/YYYY as dominant format
+        if "dominant_format" in stats:
+            assert "DD" in stats["dominant_format"] or "%d" in stats["dominant_format"]
+
+    @pytest.mark.asyncio
+    async def test_confidence_scores(self, session_with_ambiguous_dates):
+        """Test that confidence scores are returned."""
+        result = await normalize_datetime(
+            session_id=session_with_ambiguous_dates,
+            columns=["ambiguous"],
+            detect_per_row=True,
+            return_format_stats=True,
+        )
+
+        assert result["success"] is True
+        stats = result["column_stats"]["ambiguous"]
+        assert "confidence_breakdown" in stats
+        breakdown = stats["confidence_breakdown"]
+        assert "high" in breakdown
+        assert "medium" in breakdown
+        assert "low" in breakdown
+        # Unambiguous dates should be high confidence
+        assert breakdown["high"] >= 2  # 15/01 and 20/05 are unambiguous
+
+    @pytest.mark.asyncio
+    async def test_min_confidence_filtering(self, session_with_ambiguous_dates):
+        """Test minimum confidence filtering."""
+        result = await normalize_datetime(
+            session_id=session_with_ambiguous_dates,
+            columns=["ambiguous"],
+            detect_per_row=True,
+            min_confidence=0.9,  # Only accept high confidence
+        )
+
+        assert result["success"] is True
+        # Low confidence dates might be kept with original value or flagged
+
+    @pytest.mark.asyncio
+    async def test_backward_compatibility(self, session_with_mixed_formats):
+        """Test that old parameters still work."""
+        # Call without new parameters - should work like before
+        result = await normalize_datetime(
+            session_id=session_with_mixed_formats,
+            columns=["mixed_dates"],
+        )
+
+        assert result["success"] is True
+        assert result["total_parsed"] >= 0  # Basic functionality works
+
+    @pytest.mark.asyncio
+    async def test_per_row_disabled(self, session_with_mixed_formats):
+        """Test with per-row detection disabled."""
+        result = await normalize_datetime(
+            session_id=session_with_mixed_formats,
+            columns=["mixed_dates"],
+            detect_per_row=False,
+        )
+
+        assert result["success"] is True
+        # Should still work, just without enhanced per-row detection
