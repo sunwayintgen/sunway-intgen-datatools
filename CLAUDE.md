@@ -2,20 +2,20 @@
 
 ## Quick Context
 
-**Sunway IntGen DataTools** is an enterprise-grade MCP server for comprehensive data cleaning and validation. Built as a fork of CSV Editor MCP, extended with 5 specialized data cleaning tools (text cleaning, date normalization, contact validation, address parsing, report generation). Deployed with FastMCP, Pandas, and specialized validation libraries (phonenumbers, email-validator, usaddress, reportlab). Targets healthcare, retail, and manufacturing industries for IIE 2.0 platform.
+**Sunway IntGen DataTools** is an enterprise-grade MCP server for comprehensive data cleaning and validation. Built as a fork of CSV Editor MCP, extended with 8 specialized data cleaning tools (text cleaning, date normalization, contact validation, address parsing, report generation, fuzzy duplicate detection, missing value analysis, enhanced datetime handling). Deployed with FastMCP, Pandas, and specialized validation libraries (phonenumbers, email-validator, usaddress, reportlab, rapidfuzz). Targets healthcare, retail, and manufacturing industries for IIE 2.0 platform.
 
 ## Architecture
 
 **Core Components:**
-- **FastMCP Server** (`src/csv_editor/server.py`): Main MCP framework with 40+ tools across 8 categories
+- **FastMCP Server** (`src/csv_editor/server.py`): Main MCP framework with 43+ tools across 10 categories
 - **Session Management** (`src/csv_editor/models/`): Multi-user session isolation, auto-cleanup, TTL management
-- **Tool Categories**: I/O operations, transformations, analytics, validation, auto-save, history, plus 5 Sunway-specific cleaning tools
+- **Tool Categories**: I/O operations, transformations, analytics, validation, auto-save, history, plus 8 Sunway-specific cleaning tools
 - **Resources**: Dynamic CSV data (`csv://{session_id}/data`), schema (`csv://{session_id}/schema`), active sessions list
 - **Prompts**: Analysis templates for CSV inspection and cleaning suggestions
 
 **Dependency Stack:**
 - **Data Processing**: pandas, numpy, pyarrow (Parquet support)
-- **Validation**: phonenumbers (Google libphonenumber), email-validator (RFC 5322), usaddress (US address parsing)
+- **Validation**: phonenumbers (Google libphonenumber), email-validator (RFC 5322), usaddress (US address parsing), rapidfuzz (fuzzy matching)
 - **Reporting**: reportlab (PDF), jinja2 (HTML templates)
 - **DevOps**: uv (package manager), Ruff (linting), Black (formatting), mypy (strict type checking)
 
@@ -45,6 +45,8 @@
 - Email typo correction limited to 1000+ most common patterns
 - PDF reports max 50 samples (performance constraint)
 - Concurrent sessions capped at 100 (configurable via CSV_SESSION_LIMIT env var)
+- Fuzzy duplicate detection max_comparisons prevents runaway on very large datasets without blocking
+- Missing value analysis relies on available columns for MAR detection (scipy optional for advanced MCAR tests)
 
 ## Common Tasks
 
@@ -115,7 +117,7 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json`:
 ```
 sunway-intgen-datatools/
 ├── src/csv_editor/
-│   ├── server.py                    # Main FastMCP server (9 tool sections)
+│   ├── server.py                    # Main FastMCP server (10 tool sections)
 │   ├── models/
 │   │   ├── __init__.py
 │   │   └── (session & operation models)
@@ -128,10 +130,12 @@ sunway-intgen-datatools/
 │   │   ├── auto_save_operations.py  # auto-save configuration
 │   │   ├── history_operations.py    # undo/redo/restore
 │   │   ├── text_cleaning.py         # 10 text operations (Sunway addition)
-│   │   ├── datetime_normalizer.py   # ISO 8601 date parsing (Sunway addition)
+│   │   ├── datetime_normalizer.py   # ISO 8601 date parsing + enhanced per-row detection (Sunway addition)
 │   │   ├── contact_validator.py     # Phone + email validation (Sunway addition)
 │   │   ├── address_parser.py        # Address extraction (Sunway addition)
-│   │   └── report_generator.py      # PDF/HTML/JSON reports (Sunway addition)
+│   │   ├── report_generator.py      # PDF/HTML/JSON reports (Sunway addition)
+│   │   ├── fuzzy_duplicates.py      # Jaro-Winkler/Levenshtein duplicate detection (Sunway addition)
+│   │   └── missing_analyzer.py      # MCAR/MAR/MNAR pattern detection (Sunway addition)
 │   └── utils/
 │       ├── validators.py
 │       └── (helper utilities)

@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2025-01-11
+
+### Added
+- **detect_fuzzy_duplicates**: Fuzzy duplicate detection with Jaro-Winkler, Levenshtein, and ratio algorithms. Union-Find clustering with blocking strategy for O(n) performance. Supports flag and merge modes (31 tests)
+- **analyze_missing_values**: Missing value pattern detection (MCAR/MAR/MNAR) with statistical classification, imputation recommendations, and missingness correlation analysis (27 tests)
+- **normalize_datetime** (enhanced): Per-row format detection for mixed-format columns, ambiguous date handling with confidence scoring, format distribution statistics (10 new tests)
+- Enhanced documentation in README.md and CLAUDE.md for new tools
+- 93 new tests with TDD methodology, all passing
+
+### Dependencies Added
+- rapidfuzz (fuzzy string matching)
+
 ## [2.0.0] - 2025-01-11
 
 ### Changed

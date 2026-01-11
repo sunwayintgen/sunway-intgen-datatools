@@ -56,7 +56,7 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json`:
 }
 ```
 
-## 📚 Tool Catalog (40+ total)
+## 📚 Tool Catalog (43+ total)
 
 ### Core CSV Editor Tools (35 tools)
 
@@ -69,7 +69,7 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json`:
 | **History** | `undo`, `redo`, `get_history`, `restore_to_operation`, `clear_history`, `export_history` |
 | **Auto-Save** | `configure_auto_save`, `disable_auto_save`, `get_auto_save_status`, `trigger_manual_save` |
 
-### Sunway IntGen DataTools Additions (5 specialized tools)
+### Sunway IntGen DataTools Additions (8 specialized tools)
 
 #### Tool 5: Text Cleaner (`clean_text`)
 
@@ -171,6 +171,71 @@ generate_report(
 - Detailed quality metrics (completeness, consistency, validity)
 - Sample rows showing transformations (configurable)
 - Operation history audit trail
+
+#### Tool 10: Fuzzy Duplicate Detector (`detect_fuzzy_duplicates`)
+
+Identifies near-duplicate records using similarity algorithms with efficient blocking:
+
+```python
+detect_fuzzy_duplicates(
+    session_id="...",
+    match_columns=["name", "phone"],
+    threshold=0.85,
+    algorithm="jaro_winkler",  # or "levenshtein", "ratio"
+    block_column="domain",  # Speed up: only compare within same domain
+    action="flag",  # or "merge" to deduplicate
+)
+```
+
+**Capabilities:**
+- **Algorithms**: Jaro-Winkler (phonetic), Levenshtein (edit distance), Ratio (substring matching)
+- **Blocking Strategy**: O(n) performance by restricting comparisons to groups with matching block_column values
+- **Transitive Grouping**: Union-Find clustering groups all related duplicates together
+- **Safety Limits**: max_comparisons prevents runaway comparisons on large datasets
+- **Actions**: Flag duplicates for review or merge them with conflict resolution
+
+#### Tool 11: Missing Value Analyzer (`analyze_missing_values`)
+
+Detects missingness patterns (MCAR/MAR/MNAR) and provides imputation recommendations:
+
+```python
+analyze_missing_values(
+    session_id="...",
+    columns=["salary", "bonus"],  # or None for all columns
+    include_correlations=True,  # Show columns missing together
+)
+```
+
+**Pattern Detection:**
+- **MCAR** (Missing Completely At Random): Random missingness, safe to handle
+- **MAR** (Missing At Random): Missingness depends on other observed columns
+- **MNAR** (Missing Not At Random): Missingness depends on unobserved value (biased)
+
+**Output includes:**
+- Pattern classification with plain English explanations
+- Percentage missing and data type (numeric/categorical)
+- Missingness correlation matrix (columns missing together)
+- Per-column imputation recommendations (mean, median, forward-fill, etc.)
+
+#### Tool 12: Enhanced DateTime Normalizer (`normalize_datetime` - enhanced)
+
+Per-row format detection for mixed-format columns with confidence scoring:
+
+```python
+normalize_datetime(
+    session_id="...",
+    columns=["dob", "admission_date"],
+    output_format="iso8601",
+    day_first=None,  # Auto-detect from dominant format
+)
+```
+
+**Enhanced capabilities:**
+- **Per-Row Format Detection**: Handles columns with mixed date formats
+- **Ambiguous Date Handling**: Detects day/month swaps (01/02/2024) and reports confidence
+- **Dominant Format**: Analyzes all dates to find most common pattern
+- **Confidence Scoring**: Reports high/medium/low confidence breakdowns
+- **Format Distribution**: Shows statistics on detected formats
 
 ## 📊 Sample Demo Data
 
